@@ -1,127 +1,146 @@
 # Pling – a minha casa da língua portuguesa
 
-*Mein Zuhause der portugiesischen Sprache*, eine Anspielung auf den Fado *Uma Casa Portuguesa*. Pling ist eine persönliche Lern-App für europäisches Portugiesisch: Du sammelst deine eigenen Wörter, Fehler, Texte und Ausspracheübungen, und Pling organisiert, wann was wiederholt wird. Entstanden zur Vorbereitung auf die DEPLE-Prüfung (Diploma Elementar de Português Língua Estrangeira, Niveau B1).
+**Pling** (*Português língua*) ist eine persönliche Lern-App für europäisches Portugiesisch, gebaut zur Vorbereitung auf die DEPLE-Prüfung (Mai 2027) und für das langfristige Weiterlernen danach.
 
-Der Name ist ein Kofferwort aus **P**ortuguês und **líng**ua.
-
-Pling ist bewusst klein gehalten: eine einzige HTML-Datei, ohne Build-Schritt, mit einem kleinen Server-Endpunkt, damit der Lernstand auf allen Geräten derselbe ist.
+Die App besteht aus einer einzigen `index.html` ohne Build-Schritt. Die Daten liegen serverseitig in einer Upstash-Redis-Datenbank, damit der Lernstand auf allen Geräten und in allen Browsern gleich ist.
 
 ---
 
-## Bereiche
+## Die fünf Bereiche
 
-| Bereich | Was man übt | Wiederholung |
-|---|---|---|
-| **Vocabulário** | Wörter und Wendungen, Deutsch → Portugiesisch | Leitner-System, 6 Caixas |
-| **Calinadas** | Wiederkehrende Fehler und falsche Freunde: Die falsche Version (oder das fremde Wort) erscheint, man schreibt die richtige | Leitner-System, 6 Caixas |
-| **Redação** | Lückensätze aus eigenen, vom Lehrer korrigierten Texten, dazu neue Sätze mit derselben Regel | Runden à 10 Sätze, gemischt |
-| **Pronúncia** | Texte laut lesen, danach die automatisch markierte Aussprache aufdecken | Tagesziel: 2 Texte |
+Die Bereiche stehen überall in derselben Reihenfolge: in den Reitern, in der Übersicht „Hoje“ und beim Durchüben.
 
-### Vocabulário
-- Kategorien in drei Gruppen: **Tema** (Inhalt), **Texto** (feste Wendungen einer Textsorte) und **Função** (Konnektoren, Daten beschreiben).
-- Nicht gewusste Wörter kommen am Ende der Runde noch einmal dran.
-- Modi: Lista, Quiz (Übersetzung verdeckt), Praticar (Eingabe), Adicionar, Importar.
+| Bereich | Wozu | Übungsform | Rhythmus |
+|---|---|---|---|
+| **Calinadas** | Eigene wiederkehrende Fehler und falsche Freunde (Spanisch, Englisch, Deutsch) | Falsche Version wird gezeigt, die richtige wird geschrieben. Danach erscheint der Hinweis zur Herkunft bzw. zur Falle. | Caixas mit kurzen Abständen (1, 2, 4, 7, 14, 30 Tage), **mindestens 15 Karten pro Tag** |
+| **Redação** | Vom Lehrer markierte Fehler aus eigenen Texten | Lückensatz („do teu texto“ oder „frase nova“) mit Hinweis. Fehlertyp und Regel erscheinen erst nach der Antwort. | **10–20 Sätze pro Tag**, Abstände 1, 3, 7, 14, 30, 60 Tage nach „richtig in Folge“ |
+| **Vocabulário** | Wortschatz Deutsch → Portugiesisch | Deutsche Bedeutung wird gezeigt, das portugiesische Wort wird geschrieben | Caixas 1, 3, 7, 14, 30, 60 Tage |
+| **Pronúncia** | Aussprache laut lesen | Text lesen, dann „Revelar“: automatische farbige Markierung der Ausspracheregeln | **2 Texte pro Tag**, reihum (am längsten nicht gelesene zuerst) |
+| **Expressões** | Wendungen und ihre Umschreibungen | Beide Richtungen abwechselnd (Umschreibung → Wendung und umgekehrt), mit Beispielsatz | Caixas 1, 3, 7, 14, 30, 60 Tage |
 
-### Calinadas
-*Calinada* = grober Sprachschnitzer. Die Kategorien sind Acentos e ortografia, Preposições e contrações, Conjuntivo, Formas verbais, Concordância e construção, Expressões e registo, Interferências · Espanhol und Interferências · Inglês.
-- Nach dem Antworten erscheint ein Hinweis zur Fehlerquelle, z. B. `esp. siguiente`, `ingl. Munich` oder `Falso amigo: a oficina = die Werkstatt`.
-
-### Redação
-- Jeder Satz hat eine Lücke, einen Hinweis (z. B. Infinitiv und Person) und eine Regel, die erst nach dem Antworten erscheint.
-- „do teu texto“ = Satz aus dem eigenen Text (zeigt danach die ursprüngliche falsche Version), „frase nova“ = neuer Satz zur selben Regel.
-- Fehlertypen werden gemischt (Interleaving). Falsch beantwortete Sätze kommen am Rundenende noch einmal.
-- Eine Runde ist fällig, wenn falsche oder ungeübte Sätze offen sind oder die letzte Runde mindestens 3 Tage zurückliegt.
-
-### Pronúncia
-Regelbasierte Markierung von vier zuverlässigen Ausspracheregeln:
-
-| Farbe | Regel |
-|---|---|
-| [u] | unbetontes -o am Wortende |
-| [i] | *e* als Konjunktion, *e* in *ea* |
-| [z] | -s/-z am Wortende vor Vokal (Bindung) |
-| [ʒ]/[ʃ] | -s/-z am Wortende vor Konsonant oder Pause |
+### Gemeinsame Regeln beim Üben
+- **Leitner-System (6 Caixas):** Richtig → eine Caixa höher, längerer Abstand. Falsch → zurück in Caixa 1.
+- **Nur der erste Versuch zählt.** Falsch beantwortete Karten kommen einmal am Ende der Runde wieder (Vocabulário, Calinadas, Redação, Expressões). Ist die Antwort dann richtig, kommt die Karte morgen wieder.
+- **„Só as devidas“** (Standard): Geübt werden nur fällige Karten. Ist der Schalter aus, wird trainiert, ohne die Caixa zu ändern.
+- **Strenge Antwortprüfung:** Akzente, Bindestriche, Kommas und die Groß-/Kleinschreibung (außer beim ersten Buchstaben) zählen. Zusätzliche Leerzeichen, Punkte, „…“ und Klammern zählen nicht. Bei „moderado/a“ gilt auch die o-Form.
+- **Akzentleiste** (ã õ á à â é ê í ó ô ú ç, mit ⇧) und Eingabe ohne Autokorrektur, damit es auf dem Handy bequem geht.
 
 ---
 
-## Übersicht „Hoje“
+## Bedienung
 
-Über den Reitern steht, was heute ansteht: ein Kreis pro Bereich. **Começar a praticar** führt nacheinander durch alles Offene (Vocabulário → Calinadas → Redação → Pronúncia), am Ende jeder Runde geht es mit **Seguinte** weiter. Falsch beantwortete Karten kommen erst zum Schluss wieder.
+### Startseite „Hoje“
+Die Startseite zeigt nur den Schriftzug, die Übersicht „Hoje“ und darunter dezent Export und Sicherungen.
 
-## Leitner-System
+- **Ein Kreis pro Bereich** mit dem, was heute noch offen ist. Ein Tipp auf den Kreis öffnet den Bereich.
+- **„Começar a praticar“** startet beim ersten Bereich mit offenen Aufgaben. Am Rundenende führt **„Seguinte“** zum nächsten Bereich.
 
-| Caixa | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Nächste Wiederholung nach | 1 Tag | 3 Tagen | 7 Tagen | 14 Tagen | 30 Tagen | 60 Tagen |
+### Im Bereich
+- Großer Knopf **Praticar** mit dem Tagesstand, z. B. „15 devidas hoje“, „5 devidas + 10 extra hoje“ oder „1 ronda hoje · 20 frases“.
+- **Filtros:** Suche, Kategorie, Caixa, „Só as devidas“.
+- **+:** Adicionar / Importar.
+- **„Ocultar tradução“** (Vocabulário) blendet die Übersetzung in der Liste aus.
+- Einträge lassen sich mit ✎ bearbeiten und mit ✕ löschen.
 
-Richtig → eine Caixa weiter, falsch → zurück in Caixa 1. Mit „Só as devidas“ übt man nur, was heute fällig ist. Nicht fällige Karten lassen sich als Training üben, ohne die Caixa zu ändern.
-
-## Antwortprüfung
-
-- **Streng:** Akzente (*á* ≠ *à*), Groß- und Kleinschreibung (außer beim ersten Buchstaben), Bindestriche, Kommas, fehlende Leerzeichen.
-- **Tolerant:** zusätzliche Leerzeichen, Punkte, `...` und `…`, Klammern, Leerzeichen um `/`.
-- Bei Adjektiven mit `o/a` (z. B. `moderado/a`) gilt auch die o-Form.
+### Fokus-Modus
+Beim Üben verschwindet alles außer der Übungskarte und einer schmalen Leiste mit Bereich, Fortschritt und ✕. Zurück geht es mit ✕, „Terminar“, „‹ Hoje“, einem Tipp auf den Schriftzug oder der Zurück-Taste des Handys.
 
 ---
 
 ## Importformate
 
-Einträge werden zeilenweise eingefügt, die Felder sind mit `|` getrennt.
+Jede Zeile ist ein Eintrag, die Felder werden durch `|` getrennt. Einträge, die es schon gibt, überspringt der Import automatisch.
 
 **Vocabulário**
 ```
 português | alemão | categoria
-abrandar | sich verlangsamen | Descrever dados · Função
+o capacete | der Helm | Dia a dia e viagens · Tema
 ```
+Kategorien folgen dem Muster `Thema · Gruppe` mit den Gruppen Tema, Texto und Função, z. B. `Formal · Texto` oder `Descrever dados · Função`.
 
 **Calinadas**
 ```
 versão correta | versão errada | origem / armadilha | categoria
-a seguinte | a siguinte | esp. siguiente | Interferências · Espanhol
+nem sempre respeitam | não sempre respeitam | nicht immer = nem sempre; esp. no siempre | Interferências · Espanhol
 ```
 
-**Redação** (genau eine Lücke in `[ ]`, letztes Feld leer = neuer Satz)
+**Redação**: genau eine Lücke in `[ ]`. Bleibt das letzte Feld leer, gilt der Satz als „frase nova“.
 ```
 frase com [resposta] | pista | tipo de erro | regra | o que escreveste
-Quando [entrar] em vigor esta regra, … | entrar | Futuro do conjuntivo | Quando + futuro → futuro do conjuntivo. | Quando entre em vigor
+As trotinetes são mais [fáceis] de estacionar. | fácil | Concordância | O adjetivo concorda com o substantivo. | são mais fácil
 ```
 
-**Pronúncia** (die Markierung wird automatisch erzeugt)
+**Pronúncia**: Die Aussprachemarkierung entsteht automatisch.
 ```
-texto | tema
-O tempo está bom hoje. | Tempo
+texto | tema (opcional)
 ```
+
+**Expressões**: entweder Blöcke wie in Notizen (Wendung – Umschreibung, darunter der Beispielsatz, Leerzeile dazwischen) …
+```
+tapar o sol com a peneira – negar uma evidência
+Já não podemos tapar o sol com a peneira.
+```
+… oder Zeilen:
+```
+expressão | sinónimo | exemplo | tema
+```
+
+---
+
+## Aussprachemarkierung (Pronúncia)
+
+Vier mechanisch zuverlässige Regeln werden automatisch farbig markiert:
+
+| Markierung | Regel |
+|---|---|
+| **[u]** | unbetontes -o am Wortende |
+| **[i]** | „e“ als Bindewort und die Folge „ea“ |
+| **[z]** | -s/-z am Wortende vor einem Vokal (Bindung) |
+| **[ʒ]/[ʃ]** | -s/-z am Wortende vor einem Konsonanten oder vor einer Pause |
+
+Bewusst nicht markiert werden lexikalische Fälle, die sich nicht zuverlässig mechanisch bestimmen lassen: offene/geschlossene Vokale, Reduktion am Wortanfang, Elision von -e, O+O-Verschmelzung und b/d/g-Lenition.
+
+---
+
+## Daten, Export und Sicherheit
+
+- **Export:** „⬇ Exportar (Excel)“ erzeugt `pling-export-JJJJ-MM-TT.xlsx` mit je einem Blatt pro Bereich (außer Pronúncia). Lädt die Excel-Bibliothek nicht, gibt es ersatzweise eine CSV-Datei.
+- **Cópias de segurança:** Beim Start wird automatisch eine Sicherung angelegt, höchstens einmal pro Tag und zusätzlich bei jeder neuen Version der App. Es gibt 7 rotierende Plätze. „Restaurar“ sichert vorher den aktuellen Stand, ein Wiederherstellen lässt sich also rückgängig machen.
+- **Datenschutz beim Laden:** Schlägt das Laden fehl (Netzwerk, Server, Passwort), wird nichts gespeichert, überschrieben oder neu angelegt. Nur wenn ein Schlüssel wirklich noch nicht existiert, wird der Startbestand angelegt.
+- **Einmalige Datenumstellungen** (Kategorien, Zusammenführung von Bereichen) laufen genau einmal und erst nach der automatischen Sicherung.
 
 ---
 
 ## Technik
 
 ```
-index.html      die komplette App (HTML, CSS, JavaScript)
-api/vocab.js    Vercel Serverless Function: liest und schreibt die Daten in Upstash Redis
+index.html      komplette App: HTML, CSS und JavaScript in einer Datei, ohne Build-Schritt
+api/vocab.js    Vercel Serverless Function: liest und schreibt Schlüssel in Upstash Redis
+README.md
 ```
 
-- **Hosting:** Vercel. Jeder Push bzw. Upload auf GitHub wird automatisch veröffentlicht.
-- **Daten:** Upstash Redis über die REST-API. Umgebungsvariablen in Vercel: `KV_REST_API_URL`, `KV_REST_API_TOKEN` sowie das App-Passwort (Name siehe `api/vocab.js`).
-- **Zugang:** Beim ersten Öffnen fragt die App nach dem Passwort und merkt es sich im Browser.
-- **Schlüssel in Redis:** `vocab:*`, `erros:*` (Calinadas), `redacao:*`, `aud:*`, dazu `backup:*` und `plan:today`.
-- **Bibliotheken:** keine, außer SheetJS für den Excel-Export (wird erst beim Klick geladen).
+- **Hosting:** Vercel. Jeder Push bzw. jedes Hochladen der `index.html` auf GitHub löst ein automatisches Deployment aus.
+- **Datenbank:** Upstash Redis über die REST-API. Pro Bereich gibt es zwei Schlüssel: `vocab:*`, `erros:*` (Calinadas), `redacao:*`, `aud:*` (Pronúncia), `expr2:*` (Expressões). Dazu kommen `plan:today` (Tageszähler) und `backup:*`.
+- **Umgebungsvariablen in Vercel:**
+  - `KV_REST_API_URL` und `KV_REST_API_TOKEN` (Upstash, als *Sensitive* speichern)
+  - das App-Passwort (Name siehe `api/vocab.js`)
 
-### Datensicherheit
-- Wenn Daten nicht sicher geladen wurden (Netzwerk- oder Serverfehler), speichert die App nichts und zeigt einen Hinweis.
-- **Sicherungskopien:** automatisch einmal pro Tag und bei jeder neuen Version der App, die letzten 7 bleiben erhalten. Unter „⟲ Cópias de segurança“ lässt sich jede wiederherstellen. Der aktuelle Stand wird vorher selbst gesichert.
-- **Export:** „⬇ Exportar (Excel)“ lädt Vocabulário, Calinadas und Redação als Excel-Datei herunter.
-- Änderungen an bestehenden Daten (Umbenennungen, Zusammenführungen) laufen genau einmal und werden vor der Auslieferung mit echten Exportdaten getestet.
+  Nach einer Änderung an den Variablen ist ein **Redeploy** nötig. Ohne Redeploy meldet die App „Erro ao contactar a base de dados“, speichert dabei aber nichts.
+- **Passwort:** Die App fragt einmal pro Gerät bzw. Adresse danach und merkt es sich im Browser. Es ist auf allen Geräten dasselbe.
+- **Zeilenenden:** Die `index.html` hat Windows-Zeilenenden (CRLF). Beim Bearbeiten beibehalten, sonst zeigt GitHub jede Zeile als geändert.
+- **Datumslogik:** Alle Termine richten sich nach dem lokalen Kalenderdatum (getestet für die Zeitzonen Lissabon und Berlin).
+- **Bekannter Altfehler:** Die Datei beginnt mit einem doppelten `<head>`. Deshalb greifen der Google-Fonts-Import und der CSS-Reset nicht. Das ist bewusst noch nicht korrigiert, weil eine Korrektur das freigegebene Aussehen verändert.
 
-### Neue Version veröffentlichen
-1. Neue `index.html` im Repository ersetzen (hochladen oder committen).
-2. Vercel veröffentlicht automatisch.
-3. App einmal öffnen: Vorher wird automatisch eine Sicherung angelegt, danach laufen eventuelle einmalige Datenänderungen.
+### Vor jeder neuen Version
+Jede neue `index.html` wird vor dem Hochladen in einer Simulation (jsdom, mehrere Tage, mehrere Starts) mit echten Exportdaten geprüft:
+- Gehen Daten verloren?
+- Bleiben die anderen Bereiche unverändert?
+- Wird bei Netzwerkfehlern wirklich nichts geschrieben?
 
-Die `index.html` verwendet Windows-Zeilenenden (CRLF). Beim Bearbeiten beibehalten, damit GitHub nicht jede Zeile als geändert anzeigt.
+Dazu kommt ein Durchklicken im Browser bei Handybreite (320/390 px).
 
 ---
 
-## Design
+## Lizenz und Nutzung
 
-Farbpalette **Costa Atlântica**: Navy `#1B4B6B`, Sand `#FAF8F3`, Terracotta `#C97B4A`, Seegras `#3C6B62`, Fehler-Rot `#A3402B`. Reiter im Karteikarten-Look, ausgelegt fürs Handy ab 320 px Breite.
+Privates Lernprojekt für den persönlichen Gebrauch. Die App ist für eine einzelne Nutzerin gebaut: ein gemeinsames Passwort, keine Benutzerkonten. Sie ist nicht als öffentlicher Dienst gedacht.
